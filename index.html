@@ -1,33 +1,185 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
- <link rel="stylesheet" href="style.css">
+    <title>Dice Toss Battle</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   </head>
   <body>
+    <div class="bg-animation"></div>
+
     <div class="container">
-      <div>
-        <h1>Team A</h1>
-        <h1 id="teamAScore">0</h1>
-        <p>Last Number <span id="currentNumberA">0</span></p>
-        <button id="teamABtn">Roll Dice</button>
+      <header class="game-header">
+        <h1><i class="fas fa-dice-d6"></i> Dice Toss Battle</h1>
+        <button id="themeToggle" class="theme-btn" title="Toggle Dark/Light Mode">
+          <i class="fas fa-moon"></i>
+        </button>
+      </header>
+
+      <section id="setupSection" class="setup-section">
+        <div class="setup-card">
+          <h2><i class="fas fa-cog"></i> Game Setup</h2>
+          <div class="input-group">
+            <label for="teamAName">Team A Name</label>
+            <input type="text" id="teamAName" placeholder="Enter Team A name" value="Team A" maxlength="20" />
+          </div>
+          <div class="input-group">
+            <label for="teamBName">Team B Name</label>
+            <input type="text" id="teamBName" placeholder="Enter Team B name" value="Team B" maxlength="20" />
+          </div>
+          <div class="input-group">
+            <label for="turns">Number of Turns</label>
+            <select id="turns">
+              <option value="3">3 Turns</option>
+              <option value="5" selected>5 Turns</option>
+              <option value="10">10 Turns</option>
+              <option value="15">15 Turns</option>
+            </select>
+          </div>
+          <button id="startBtn" class="btn btn-primary">
+            <i class="fas fa-play"></i> Start Game
+          </button>
+        </div>
+      </section>
+
+      <section id="gameSection" class="game-section hidden">
+        <div class="toss-announcement" id="tossAnnouncement"></div>
+
+        <div class="game-board">
+          <div class="team-panel" id="teamAPanel">
+            <h2 class="team-name" id="teamANameDisplay">Team A</h2>
+            <div class="score-display">
+              <div class="score-value" id="teamAScore">0</div>
+              <div class="score-label">Score</div>
+            </div>
+            <div class="dice-container">
+              <div class="dice" id="diceA">
+                <i class="fas fa-dice-one"></i>
+              </div>
+              <div class="last-roll">
+                Last: <span id="currentNumberA">0</span>
+              </div>
+            </div>
+            <div class="turns-display">
+              Turns: <span id="teamATurns">0</span>
+            </div>
+            <button id="teamABtn" class="btn btn-team-a">
+              <i class="fas fa-dice"></i> Roll Dice
+            </button>
+          </div>
+
+          <div class="vs-section">
+            <div class="turn-indicator" id="turnIndicator">
+              <i class="fas fa-seedling"></i> Waiting for toss...
+            </div>
+            <div class="turns-counter">
+              <span id="teamATurnsCounter">0</span>
+              <span class="vs-text">VS</span>
+              <span id="teamBTurnsCounter">0</span>
+            </div>
+            <div class="total-turns" id="totalTurnsDisplay">
+              Total Turns: <span id="totalTurns">5</span>
+            </div>
+          </div>
+
+          <div class="team-panel" id="teamBPanel">
+            <h2 class="team-name" id="teamBNameDisplay">Team B</h2>
+            <div class="score-display">
+              <div class="score-value" id="teamBScore">0</div>
+              <div class="score-label">Score</div>
+            </div>
+            <div class="dice-container">
+              <div class="dice" id="diceB">
+                <i class="fas fa-dice-one"></i>
+              </div>
+              <div class="last-roll">
+                Last: <span id="currentNumberB">0</span>
+              </div>
+            </div>
+            <div class="turns-display">
+              Turns: <span id="teamBTurns">0</span>
+            </div>
+            <button id="teamBBtn" class="btn btn-team-b">
+              <i class="fas fa-dice"></i> Roll Dice
+            </button>
+          </div>
+        </div>
+
+        <div class="result-announcement" id="resultAnnouncement"></div>
+
+        <div class="game-controls">
+          <button id="restartBtn" class="btn btn-outline">
+            <i class="fas fa-redo"></i> Restart Game
+          </button>
+          <button id="historyBtn" class="btn btn-outline">
+            <i class="fas fa-history"></i> Roll History
+          </button>
+          <button id="leaderboardBtn" class="btn btn-outline">
+            <i class="fas fa-trophy"></i> Leaderboard
+          </button>
+        </div>
+      </section>
+
+      <section id="historySection" class="modal-section hidden">
+        <div class="modal">
+          <div class="modal-header">
+            <h2><i class="fas fa-history"></i> Roll History</h2>
+            <button id="closeHistory" class="close-btn">&times;</button>
+          </div>
+          <div class="modal-body" id="historyList">
+            <p class="no-history">No rolls yet.</p>
+          </div>
+        </div>
       </div>
-      <div>
-        <h4>Turns</h4>
-        <h4><span id="teamATurns">0</span>:<span id="teamBTurns">0</span></h4>
-      </div>
-      <div>
-        <h1>Team B</h1>
-        <h1 id="teamBScore">0</h1>
-        <p>Last Number <span id="currentNumberB">0</span></p>
-        <button id="teamBBtn">Roll Dice</button>
-      </div>
+
+      <section id="leaderboardSection" class="modal-section hidden">
+        <div class="modal">
+          <div class="modal-header">
+            <h2><i class="fas fa-trophy"></i> Leaderboard</h2>
+            <button id="closeLeaderboard" class="close-btn">&times;</button>
+          </div>
+          <div class="modal-body" id="leaderboardList">
+            <p class="no-history">No data yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="statsSection" class="stats-section hidden">
+        <h2><i class="fas fa-chart-bar"></i> Game Statistics</h2>
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-card">
+            <div class="stat-value" id="statTotalGames">0</div>
+            <div class="stat-label">Total Games</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statTotalRolls">0</div>
+            <div class="stat-label">Total Rolls</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statFinishedGames">0</div>
+            <div class="stat-label">Finished Games</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statTeamAWins">0</div>
+            <div class="stat-label">Team A Wins</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statTeamBWins">0</div>
+            <div class="stat-label">Team B Wins</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statDraws">0</div>
+            <div class="stat-label">Draws</div>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <div> <h1 id="resultAnnouncement"></h1></div>
+    <audio id="rollSound" src="data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YU9vT1sAAAA="></audio>
+    <audio id="winSound" src="data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YU9vT1sAAAA="></audio>
+
     <script src="app.js"></script>
   </body>
 </html>
